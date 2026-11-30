@@ -1,0 +1,11 @@
+/logs/
+/storage/cache/
+/storage/logs/
+/storage/session/
+/storage/marketplace/
+/storage/backup/
+/storage/upload/
+/store/image/cache/
+/store/config.php
+/store/admin/config.php
+*.tmp

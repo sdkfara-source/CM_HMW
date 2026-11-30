@@ -1,0 +1,141 @@
+<?php
+// Heading
+$_['heading_title']              = 'المنتجات';
+
+// Text
+$_['text_success']               = 'نجاح: لقد تم تعديل المنتجات!';
+$_['text_variant']               = 'يرجى الملاحظة أنه نظرًا لكون هذا منتجًا بنمط، يجب تجاوز بيانات <a href="%s" target="_blank" class="alert-link">المنتج الرئيسي</a>. خلاف ذلك، سيتم استبدال البيانات ببيانات <a href="%s" target="_blank" class="alert-link">المنتج الرئيسي</a> عند الحفظ.';
+$_['text_list']                  = 'قائمة المنتجات';
+$_['text_add']                   = 'إضافة منتج';
+$_['text_edit']                  = 'تعديل منتج';
+$_['text_variant_add']           = 'إضافة نمط';
+$_['text_general']               = 'عام';
+$_['text_meta']                  = 'علامات Meta';
+$_['text_model']                 = 'الموديل';
+$_['text_price']                 = 'السعر';
+$_['text_stock']                 = 'المخزون';
+$_['text_specification']         = 'المواصفات';
+$_['text_filter']                = 'تصفية';
+$_['text_default']               = 'الافتراضي';
+$_['text_keyword']               = 'لا تستخدم مسافات، استبدل المسافات بـ - وتأكد من أن عنوان SEO فريد عالميًا.';
+$_['text_option_add']            = 'إضافة خيار';
+$_['text_option_value']          = 'قيمة الخيار';
+$_['text_select']                = 'اختيار';
+$_['text_radio']                 = 'أزرار اختيارية';
+$_['text_checkbox']              = 'صندوق اختيار';
+$_['text_input']                 = 'إدخال';
+$_['text_text']                  = 'نص';
+$_['text_textarea']              = 'مجال نص';
+$_['text_file']                  = 'ملف';
+$_['text_date']                  = 'تاريخ';
+$_['text_datetime']              = 'تاريخ ووقت';
+$_['text_time']                  = 'وقت';
+$_['text_fixed']                 = 'مبلغ ثابت';
+$_['text_subtract']              = 'خصم';
+$_['text_percentage']            = 'نسبة مئوية';
+$_['text_image']                 = 'صورة';
+$_['text_image_additional']      = 'صور إضافية';
+$_['text_reward']                = 'شراء نقاط';
+$_['text_points']                = 'نقاط المكافأة';
+$_['text_from']                  = 'من';
+$_['text_to']                    = 'إلى';
+$_['text_subscription_trial']    = '%s every %d %s(s) for %d payment(s) then ';
+$_['text_subscription_duration'] = '%s every %d %s(s) for %d payment(s)';
+$_['text_subscription_cancel']   = '%s every %d %s(s) until canceled';
+$_['text_day']                   = 'يوم';
+$_['text_week']                  = 'أسبوع';
+$_['text_semi_month']            = 'نصف شهر';
+$_['text_month']                 = 'شهر';
+$_['text_year']                  = 'سنة';
+$_['text_report']                = 'تقارير';
+
+// Column
+$_['column_name']                = 'اسم المنتج';
+$_['column_model']               = 'الموديل';
+$_['column_image']               = 'الصورة';
+$_['column_price']               = 'السعر';
+$_['column_quantity']            = 'الكمية';
+$_['column_status']              = 'الحالة';
+$_['column_ip']                  = 'IP';
+$_['column_store']               = 'المتجر';
+$_['column_country']             = 'الدولة';
+$_['column_date_added']          = 'تاريخ الإضافة';
+$_['column_action']              = 'الإجراء';
+
+// Entry
+$_['entry_name']                 = 'اسم المنتج';
+$_['entry_description']          = 'الوصف';
+$_['entry_meta_title']           = 'عنوان علامة Meta';
+$_['entry_meta_keyword']         = 'كلمات مفتاحية علامة Meta';
+$_['entry_meta_description']     = 'وصف علامة Meta';
+$_['entry_store']                = 'المتجر';
+$_['entry_keyword']              = 'كلمة مفتاحية';
+$_['entry_model']                = 'الموديل';
+$_['entry_product_code']         = 'رموز المنتج';
+$_['entry_location']             = 'الموقع';
+$_['entry_shipping']             = 'يحتاج شحن';
+$_['entry_manufacturer']         = 'الشركة المصنعة';
+$_['entry_date_added']           = 'تاريخ الإضافة';
+$_['entry_date_available']       = 'تاريخ التاحية';
+$_['entry_quantity']             = 'الكمية';
+$_['entry_minimum']              = 'الحد الأدنى للكمية';
+$_['entry_stock_status']         = 'حالة نفاد Stock';
+$_['entry_price']                = 'السعر';
+$_['entry_trial_price']          = 'سعر تجريبي';
+$_['entry_tax_class']            = 'نوع الضريبة';
+$_['entry_points']               = 'النقاط';
+$_['entry_subtract']             = 'خصم المخزون';
+$_['entry_weight_class']         = 'نوع الوزن';
+$_['entry_weight']               = 'الوزن';
+$_['entry_dimension']            = 'الأبعاد (الطول × العرض × الارتفاع)';
+$_['entry_length_class']         = 'نوع الطول';
+$_['entry_length']               = 'الطول';
+$_['entry_width']                = 'العرض';
+$_['entry_height']               = 'الارتفاع';
+$_['entry_option']               = 'خيار';
+$_['entry_option_value']         = 'قيمة الخيار';
+$_['entry_customer_group']       = ' مجموعة العميل';
+$_['entry_special']              = 'خاص';
+$_['entry_type']                 = 'النوع';
+$_['entry_date_start']           = 'تاريخ البداية';
+$_['entry_date_end']             = 'تاريخ النهاية';
+$_['entry_priority']             = 'الأولوية';
+$_['entry_attribute']            = 'خصیصه';
+$_['entry_attribute_group']      = 'مجموعه خصیصه';
+$_['entry_image']                = 'صورة';
+$_['entry_text']                 = 'نص';
+$_['entry_required']             = 'مطلوب';
+$_['entry_status']               = 'الحالة';
+$_['entry_sort_order']           = 'ترتيب العرض';
+$_['entry_category']             = 'التصنيفات';
+$_['entry_filter']               = 'تصفية';
+$_['entry_download']             = 'التنزيلات';
+$_['entry_related']              = 'الedin products'; // placeholder
+$_['entry_tag']                  = 'وسومات المنتج';
+$_['entry_reward']               = 'نقاط المكافأة';
+$_['entry_layout']               = 'تعديل التخطيط';
+$_['entry_subscription']         = 'خطة الاشتراك';
+
+// Help
+$_['help_tag']                   = 'Comma separated';
+$_['help_minimum']               = 'Force a minimum ordered amount';
+$_['help_stock_status']          = 'Status shown when a product is out of stock';
+$_['help_manufacturer']          = '(Autocomplete)';
+$_['help_category']              = '(Autocomplete)';
+$_['help_filter']                = '(Autocomplete)';
+$_['help_download']              = '(Autocomplete)';
+$_['help_related']               = '(Autocomplete)';
+$_['help_option']                = '(Autocomplete)';
+$_['help_points']                = 'Number of points needed to buy this item. If you don\'t want this product to be purchased with points leave as 0.';
+
+// Error
+$_['error_warning']              = 'Warning: Please check the form carefully for errors!';
+$_['error_permission']           = 'Warning: You do not have permission to modify products!';
+$_['error_name']                 = 'Product Name must be greater than 1 and less than 255 characters!';
+$_['error_meta_title']           = 'Meta Title must be greater than 1 and less than 255 characters!';
+$_['error_model']                = 'Product Model must be greater than 1 and less than 64 characters!';
+$_['error_keyword']              = 'SEO URL must be between 1 and 64 characters!';
+$_['error_keyword_exists']       = 'SEO URL must be unique!';
+$_['error_keyword_character']    = 'Keyword can only use characters a-z, 0-9, - and _!';
+$_['error_required']             = '%s required!';
+$_['error_option_value']         = 'Option values required for %s!';

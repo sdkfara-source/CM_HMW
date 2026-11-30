@@ -1,0 +1,33 @@
+<?php
+// Text
+$_['text_subject']               = '%s - اشتراك رقم %s';
+$_['text_greeting']              = 'شكراً لاهتمامك بمنتج %s. تم استلام طلب اشتراكك وستتم معالجته بعد تأكيد الدفع.';
+$_['text_link']                  = 'لعرض اشتراكك اضغط على الرابط أدناه:';
+$_['text_promotion']             = 'تمت إضافة ميزة ترويجية إلى هذا الاشتراك بنجاح!';
+$_['text_subscription_duration'] = '%s كل %d %s لمدة %d دفعة';
+$_['text_subscription_cancel']   = '%s كل %d %s حتى الإلغاء';
+$_['text_subscription_detail']   = 'تفاصيل الاشتراك';
+$_['text_instruction']           = 'التعليمات';
+$_['text_orders_id']             = 'رقم الطلب:';
+$_['text_date_added']            = 'تاريخ الإضافة:';
+$_['text_order_status']          = 'حالة الطلب:';
+$_['text_payment_method']        = 'طريقة الدفع:';
+$_['text_payment_address']       = 'عنوان الدفع';
+$_['text_email']                 = 'البريد الإلكتروني:';
+$_['text_telephone']             = 'الهاتف:';
+$_['text_ip']                    = 'العنوان IP:';
+$_['text_products']              = 'المنتجات';
+$_['text_product']               = 'المنتج';
+$_['text_model']                 = 'الموديل';
+$_['text_quantity']              = 'الكمية';
+$_['text_price']                 = 'السعر';
+$_['text_order_total']           = 'إجمالي الطلب';
+$_['text_total']                 = 'الإجمالي';
+$_['text_comment']               = 'ملاحظات اشتراكك هي:';
+$_['text_description']           = 'الوصف';
+$_['text_day']                   = 'يوم';
+$_['text_week']                  = 'أسبوع';
+$_['text_semi_month']            = 'نصف شهر';
+$_['text_month']                 = 'شهر';
+$_['text_year']                  = 'سنة';
+$_['text_footer']                = 'يُرجى الرد على هذه الرسالة إذا كانت لديك أي أسئلة.';

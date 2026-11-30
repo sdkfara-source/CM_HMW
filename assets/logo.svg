@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="140" viewBox="0 0 480 140" dir="rtl">
+  <rect width="480" height="140" rx="18" fill="#0d2830"/>
+  <circle cx="70" cy="70" r="42" fill="none" stroke="#d6a957" stroke-width="5"/>
+  <path d="M45 88 C55 45, 85 45, 95 88" fill="none" stroke="#d6a957" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="52" cy="52" r="7" fill="#0d2830" stroke="#d6a957" stroke-width="3"/>
+  <circle cx="88" cy="52" r="7" fill="#0d2830" stroke="#d6a957" stroke-width="3"/>
+  <circle cx="70" cy="96" r="7" fill="#0d2830" stroke="#d6a957" stroke-width="3"/>
+  <text x="400" y="66" text-anchor="end" font-family="'Noto Naskh Arabic','Arial',sans-serif" font-size="42" font-weight="bold" fill="#f0f0e8">رسوماتي</text>
+  <text x="400" y="106" text-anchor="end" font-family="Arial,sans-serif" font-size="18" letter-spacing="6" fill="#d6a957">RASMATI</text>
+  <text x="400" y="128" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#9bb3b8">DIGITAL ART STORE</text>
+</svg>

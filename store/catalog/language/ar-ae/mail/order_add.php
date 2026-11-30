@@ -1,0 +1,36 @@
+<?php
+// Text
+$_['text_subject']               = '%s - طلب رقم %s';
+$_['text_greeting']              = 'شكراً لاهتمامك بمنتجات %s. تم استلام طلبك وستتم معالجته بعد تأكيد الدفع.';
+$_['text_link']                  = 'لعرض طلبك اضغط على الرابط أدناه:';
+$_['text_order_detail']          = 'تفاصيل الطلب';
+$_['text_instruction']           = 'التعليمات';
+$_['text_order_id']              = 'رقم الطلب:';
+$_['text_date_added']            = 'تاريخ الإضافة:';
+$_['text_order_status']          = 'حالة الطلب:';
+$_['text_payment_method']        = 'طريقة الدفع:';
+$_['text_shipping_method']       = 'طريقة الشحن:';
+$_['text_email']                 = 'البريد الإلكتروني:';
+$_['text_telephone']             = 'الهاتف:';
+$_['text_ip']                    = 'العنوان IP:';
+$_['text_payment_address']       = 'عنوان الدفع';
+$_['text_shipping_address']      = 'عنوان الشحن';
+$_['text_products']              = 'المنتجات';
+$_['text_product']               = 'المنتج';
+$_['text_model']                 = 'الموديل';
+$_['text_quantity']              = 'الكمية';
+$_['text_price']                 = 'السعر';
+$_['text_order_total']           = 'إجمالي الطلب';
+$_['text_total']                 = 'الإجمالي';
+$_['text_subscription']          = 'الاشتراك';
+$_['text_subscription_trial']    = '%s كل %d %s لمدة %d دفعة ثم ';
+$_['text_subscription_duration'] = '%s كل %d %s لمدة %d دفعة';
+$_['text_subscription_cancel']   = '%s كل %d %s حتى الإلغاء';
+$_['text_day']                   = 'يوم';
+$_['text_week']                  = 'أسبوع';
+$_['text_semi_month']            = 'نصف شهر';
+$_['text_month']                 = 'شهر';
+$_['text_year']                  = 'سنة';
+$_['text_download']              = 'بعد تأكيد الدفع يمكنك الضغط على الرابط أدناه للوصول إلى منتجاتك القابلة للتنزيل:';
+$_['text_comment']               = 'ملاحظات طلبك هي:';
+$_['text_footer']                = 'يُرجى الرد على هذه الرسالة إذا كانت لديك أي أسئلة.';

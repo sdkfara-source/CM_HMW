@@ -1,0 +1,81 @@
+<div id="carousel-banner-{{ module }}" class="carousel slide{% if effect == 'fade' %} carousel-fade{% endif %}" data-bs-ride="carousel">
+  {% set rtl = direction is defined and direction == 'rtl' %}
+  {% if indicators and banners|batch(items)|length > 1 %}
+    <div class="carousel-indicators">
+      {% set banner_row = 0 %}
+      {% for banner in banners|batch(items) %}
+        <button type="button" data-bs-target="#carousel-banner-{{ module }}" data-bs-slide-to="{{ banner_row }}"{% if banner_row == 0 %} class="active"{% endif %}></button>
+        {% set banner_row = banner_row + 1 %}
+      {% endfor %}
+    </div>
+  {% endif %}
+  <div class="carousel-inner">
+    {% set subs_rtl = ['رسومات وقصص وكتب رقمية', 'ملفات جاهزة للتنزيل بعد الدفع', 'لا تُتاح الملفات قبل تأكيد الطلب'] %}
+    {% set subs_en = ['Drawings, stories and e-books', 'Ready-to-download files after payment', 'Files are not available before payment'] %}
+    {% set banner_row = 0 %}
+    {% for carousel in banners|batch(items) %}
+      <div class="carousel-item{% if banner_row == 0 %} active{% endif %}">
+        <div class="row justify-content-center">
+          {% for banner in carousel %}
+            {% set sub = (rtl ? subs_rtl : subs_en)[banner_row % 3] %}
+            <div class="col-{{ (12 / items)|round }} text-center">
+              {% if banner.link %}<a href="{{ banner.link }}" class="rasmati-banner-link">{% endif %}
+                <span class="rasmati-banner" dir="{{ rtl ? 'rtl' : 'ltr' }}">
+                  <img src="{{ banner.image }}" alt="{{ banner.title }}" class="img-fluid"/>
+                  <span class="rasmati-banner-copy">
+                    <span class="rasmati-banner-title">{{ banner.title }}</span>
+                    <span class="rasmati-banner-sub">{{ sub }}</span>
+                    <span class="rasmati-banner-badge">{{ rtl ? 'متجر رقمي' : 'Digital store' }}</span>
+                  </span>
+                </span>
+              {% if banner.link %}</a>{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% set banner_row = banner_row + 1 %}
+    {% endfor %}
+  </div>
+  {% if controls and banners|batch(items)|length > 1 %}
+    {% if rtl %}
+      <button type="button" class="carousel-control-prev" data-bs-target="#carousel-banner-{{ module }}" data-bs-slide="prev"><span class="fa-solid fa-chevron-right"></span></button>
+      <button type="button" class="carousel-control-next" data-bs-target="#carousel-banner-{{ module }}" data-bs-slide="next"><span class="fa-solid fa-chevron-left"></span></button>
+    {% else %}
+      <button type="button" class="carousel-control-prev" data-bs-target="#carousel-banner-{{ module }}" data-bs-slide="prev"><span class="fa-solid fa-chevron-left"></span></button>
+      <button type="button" class="carousel-control-next" data-bs-target="#carousel-banner-{{ module }}" data-bs-slide="next"><span class="fa-solid fa-chevron-right"></span></button>
+    {% endif %}
+  {% endif %}
+</div>
+<style>
+.rasmati-banner-link { display: block; }
+.rasmati-banner { position: relative; display: block; container-type: inline-size; overflow: hidden; }
+.rasmati-banner img { display: block; width: 100%; height: auto; }
+.rasmati-banner-copy {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  justify-content: center; gap: 1cqi; padding: 0 6cqi; color: #fff;
+  font-family: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+  text-align: right; pointer-events: none;
+}
+.rasmati-banner-title {
+  font-size: 5.4cqi; font-weight: 700; line-height: 1.35;
+  text-shadow: 0 2px 12px rgba(0,0,0,.28);
+}
+.rasmati-banner-sub {
+  font-size: 2.8cqi; font-weight: 400; line-height: 1.6;
+  color: rgba(240,248,250,.96); text-shadow: 0 1px 8px rgba(0,0,0,.25);
+}
+.rasmati-banner-badge {
+  align-self: flex-start; margin-top: .8cqi; padding: .6cqi 2cqi;
+  border-radius: 1.2cqi; background: rgba(255,255,255,.17);
+  font-size: 2.3cqi; color: rgba(255,255,255,.95);
+}
+</style>
+<script type="text/javascript"><!--
+$(document).ready(function() {
+    new bootstrap.Carousel(document.querySelector('#carousel-banner-{{ module }}'), {
+        ride: 'carousel',
+        interval: {{ interval|escape('js') }},
+        wrap: true
+    });
+});
+//--></script>

@@ -4,7 +4,7 @@ require __DIR__ . '/db_config.php';
 
 $db = rasmati_db_config();
 
-$domain = getenv('RAILWAY_PUBLIC_DOMAIN') ?: '';
+$domain = getenv('APP_DOMAIN') ?: (getenv('RAILWAY_PUBLIC_DOMAIN') ?: '');
 $scheme = 'https';
 if ($domain === '') {
     // Fallback for local container runs or RAILWAY_STATIC_URL containing a full URL.

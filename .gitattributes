@@ -1,0 +1,9 @@
+# Deployment files must keep LF endings inside the Linux container.
+/Dockerfile text eol=lf
+/docker/** text eol=lf
+/deploy/*.php text eol=lf
+/deploy/*.sql text eol=lf
+/railway.json text eol=lf
+/.dockerignore text eol=lf
+/README.md text eol=lf
+/.gitattributes text eol=lf

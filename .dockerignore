@@ -1,0 +1,17 @@
+.git
+.gitignore
+store/config.php
+store/admin/config.php
+README.md
+screenshots
+docs
+logs
+capture-screen.ps1
+run-local.ps1
+store/image/cache
+storage/cache
+storage/logs
+storage/session
+storage/backup
+storage/upload
+*.tmp

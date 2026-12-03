@@ -17,6 +17,29 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run-local.ps1 start
 ```
 ثم افتح: `http://127.0.0.1:8080/` (الإدارة: `/admin/`).
 
+## النشر (نسخة حية)
+
+المتجر منشور على استضافة مجانية (InfinityFree): **https://mchmw.gt.tc/**
+
+| العنصر | القيمة |
+|---|---|
+| PHP | 8.4.28 |
+| MySQL | 8 (InfinityFree) |
+| جذر الموقع | `htdocs/` = محتوى `store/` |
+| التخزين | `htdocs/storage/` محمي بـ `.htaccess` |
+| البريد الصادر | معطّل (`config_mail_engine = ''`) لأن الاستضافة المجانية تحجب الإرسال؛ تُسجَّل الطلبات دون إشعارات بريدية |
+
+لإعادة توليد ملفَي الإعداد على أي خادم دون وضع الأسرار في Git:
+
+```bash
+APP_URL=https://example.com DB_HOSTNAME=host DB_DATABASE=rasmati \
+DB_USERNAME=user DB_PASSWORD=secret php deploy/gen_config_portable.php
+```
+
+> إن كان مجلد `storage/` شقيقاً لـ`store/` وليس بداخله (كما في التشغيل المحلي)، مرّر `STORAGE_PATH=/absolute/path/to/storage` مع الأمر نفسه.
+
+> ملاحظة: ملفات Railway (`Dockerfile` و`railway.json`) جاهزة لكنها تحتاج خطة مدفوعة؛ لم تُستخدم في النسخة الحية.
+
 ## ملاحظات
 - ملفا `store/config.php` و`store/admin/config.php` غير متضمنين في المستودع لأنهما يحويان بيانات اتصال قاعدة البيانات؛ يجب إنشاؤهما على بيئة التشغيل.
 - بوابة الدفع المعروضة تجريبية محلية (Sandbox Simulation) وليست تكاملاً حقيقياً مع Stripe/PayPal.

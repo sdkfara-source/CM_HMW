@@ -28,6 +28,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run-local.ps1 start
 | جذر الموقع | `htdocs/` = محتوى `store/` |
 | التخزين | `htdocs/storage/` محمي بـ `.htaccess` |
 | البريد الصادر | معطّل (`config_mail_engine = ''`) لأن الاستضافة المجانية تحجب الإرسال؛ تُسجَّل الطلبات دون إشعارات بريدية |
+| PayPal | إضافة **PayPal Checkout Integration 3.2.9** مثبّتة على النسخة الحية (ملفات + جداول + أحداث + صلاحيات)، لكنها **غير مُهيّأة** بعد: لا مفاتيح Client ID/Secret ولم تُفعّل كطريقة دفع |
 
 لإعادة توليد ملفَي الإعداد على أي خادم دون وضع الأسرار في Git:
 
@@ -42,5 +43,5 @@ DB_USERNAME=user DB_PASSWORD=secret php deploy/gen_config_portable.php
 
 ## ملاحظات
 - ملفا `store/config.php` و`store/admin/config.php` غير متضمنين في المستودع لأنهما يحويان بيانات اتصال قاعدة البيانات؛ يجب إنشاؤهما على بيئة التشغيل.
-- بوابة الدفع المعروضة تجريبية محلية (Sandbox Simulation) وليست تكاملاً حقيقياً مع Stripe/PayPal.
+- بوابة الدفع المعروضة تجريبية محلية (Sandbox Simulation) وليست تكاملاً حقيقياً مع Stripe/PayPal. إضافة PayPal الرسمية (`paypal.ocmod.zip` 3.2.9) مثبّتة على النسخة الحية لكنها غير مُهيّأة بمفاتيح ولم تُفعّل؛ عند إدخال مفاتيح PayPal من لوحة الإدارة يمكن تفعيلها.
 - التنزيل متاح فقط بعد تأكيد الدفع (حالة الطلب `Paid - Download Ready`).

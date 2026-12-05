@@ -162,7 +162,7 @@
 | منع التنزيل قبل الدفع | تغيير الحالة إلى `Pending` أخفى الروابط وعرض `You have not made any previous downloadable orders!`؛ ورابط مباشر بلا توكن أعاد التحويل إلى `account/login` مع `Warning: Invalid token session. Please login again!`؛ ثم أُعيدت الحالة إلى `17` | `[مُثبت]` |
 | سلامة الملفات | طلبات التنزيل أعادت `HTTP 200`؛ و hashes الثلاثة مطابقة تماماً لـ `assets\products` | `[مُثبت]` |
 
-**طريقة الدفع المستخدمة:** محاكاة محلية عبر إضافة `bank_transfer` المدمجة باسم `Sandbox Payment Gateway (Demo)`، لأن بوابتي Stripe وPayPal Sandbox لم تتوفر لهما مفاتيح أو إضافة مثبّتة. لا يدّعي هذا التقرير تكامل Stripe أو PayPal حقيقياً.
+**طريقة الدفع المستخدمة:** محاكاة محلية عبر إضافة `bank_transfer` المدمجة باسم `Sandbox Payment Gateway (Demo)`، لأن بوابتي Stripe وPayPal Sandbox لم تتوفر لهما مفاتيح أو إضافة مثبّتة وقت الاختبار. لاحقاً ثُبّتت إضافة **PayPal Checkout Integration 3.2.9** الرسمية على النسخة الحية (ملفات + جداول `oc_paypal_checkout_integration_*` + 4 أحداث + صلاحيات الإدارة + `paypal_version=3.2.9`)، لكنها **بلا مفاتيح Client ID/Secret وغير مُفعّلة**، لذا لا يدّعي هذا التقرير تكاملاً فعلياً مع PayPal بعد.
 
 ## تعليمات التقاط الشاشة كاملة مع التاريخ والوقت أسفل الشاشة
 

@@ -9,6 +9,18 @@
     <div id="content" class="col">{{ content_top }}
       <h1>{{ heading_title }}</h1>
       {{ text_message }}
+      {% if downloads %}
+        <div class="alert alert-success">
+          <h4><i class="fa-solid fa-cloud-arrow-down"></i> {{ text_download_ready }}</h4>
+          <p>{{ text_order_number|format(order_id) }}</p>
+          <ul class="list-unstyled">
+            {% for download in downloads %}
+              <li class="mb-2"><a href="{{ download.href }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-cloud-arrow-down"></i> {{ download.name }}</a></li>
+            {% endfor %}
+          </ul>
+          <p class="mb-0"><small>{{ text_retrieve|format(retrieve) }}</small></p>
+        </div>
+      {% endif %}
       <div class="text-end"><a href="{{ continue }}" class="btn btn-primary">{{ button_continue }}</a></div>
       {{ content_bottom }}</div>
     {{ column_right }}</div>

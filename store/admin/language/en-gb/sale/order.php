@@ -65,6 +65,7 @@ $_['text_ean']                   = 'EAN';
 $_['text_jan']                   = 'JAN';
 $_['text_isbn']                  = 'ISBN';
 $_['text_mpn']                   = 'MPN';
+$_['text_downloads']             = 'Digital downloads';
 
 // Column
 $_['column_order_id']            = 'Order ID';
@@ -79,6 +80,8 @@ $_['column_model']               = 'Model';
 $_['column_quantity']            = 'Quantity';
 $_['column_price']               = 'Unit Price';
 $_['column_comment']             = 'Comment';
+$_['column_download']            = 'File name';
+$_['column_filename']            = 'Stored file';
 $_['column_notify']              = 'Customer Notified';
 $_['column_location']            = 'Location';
 $_['column_reference']           = 'Reference';

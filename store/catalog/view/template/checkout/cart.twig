@@ -10,6 +10,34 @@
     <div id="content" class="col">
       {{ content_top }}
       <div id="shopping-cart">{{ list }}</div>
+      {% if download_orders %}
+        <h2 class="mt-4">{{ text_downloads }}</h2>
+        {% for order in download_orders %}
+          <div class="card mb-3">
+            <div class="card-header"><strong>{{ text_order_number }} #{{ order.order_id }}</strong></div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-bordered table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th>{{ column_download }}</th>
+                      <th class="text-end"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for download in order.downloads %}
+                      <tr>
+                        <td>{{ download.name }}</td>
+                        <td class="text-end"><a href="{{ download.href }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-cloud-arrow-down"></i> {{ button_download }}</a></td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
       {{ content_bottom }}
     </div>
     {{ column_right }}

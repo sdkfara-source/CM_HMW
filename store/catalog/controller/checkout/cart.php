@@ -32,6 +32,44 @@ class Cart extends \Opencart\System\Engine\Controller {
 
 		$data['list'] = $this->load->controller('checkout/cart.getList');
 
+		// Paid downloads: guest orders come from the signed cookie, account
+		// orders from the customer's paid order list.
+		$this->load->model('account/download');
+
+		$order_ids = $this->model_account_download->getCookieOrderIds();
+
+		if ($this->customer->isLogged()) {
+			$order_ids = array_merge($order_ids, $this->model_account_download->getPaidOrderIdsByCustomer((int)$this->customer->getId()));
+		}
+
+		$order_ids = array_values(array_unique(array_map('intval', $order_ids)));
+
+		rsort($order_ids);
+
+		$data['download_orders'] = [];
+
+		foreach ($order_ids as $order_id) {
+			$results = $this->model_account_download->getOrderDownloads($order_id);
+
+			if (!$results) {
+				continue;
+			}
+
+			$downloads = [];
+
+			foreach ($results as $result) {
+				$downloads[] = [
+					'name' => $result['name'] ?: basename($result['filename']),
+					'href' => $this->url->link('checkout/download.file', 'language=' . $this->config->get('config_language') . '&order_id=' . $order_id . '&download_id=' . $result['download_id'] . '&token=' . $this->model_account_download->getGuestToken($order_id, (int)$result['download_id']))
+				];
+			}
+
+			$data['download_orders'][] = [
+				'order_id'  => $order_id,
+				'downloads' => $downloads
+			];
+		}
+
 		$data['language'] = $this->config->get('config_language');
 
 		$data['column_left'] = $this->load->controller('common/column_left');

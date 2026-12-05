@@ -27,6 +27,7 @@ $_['text_date_next']             = 'التاريخ التالي';
 $_['text_remaining']             = 'المتبقي';
 $_['text_comment']               = 'ملاحظة';
 $_['text_history']               = 'سجل الطلبات';
+$_['text_downloads']             = 'تنزيلاتك';
 $_['text_success']               = 'تمت إضافة <a href="%s">%s</a> إلى <a href="%s">سلة التسوق</a> بنجاح!';
 $_['text_no_results']            = 'لم تقم بأي طلبات سابقة!';
 

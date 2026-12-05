@@ -102,6 +102,7 @@ $_['error_authorization_captured']			= 'We could not process your payment. The a
 $_['error_authorization_denied']			= 'We could not process the transaction with this card. The funds could not be captured. Please try a different funding source.';
 $_['error_authorization_expired']			= 'We could not process your payment. The authorized payment has expired. Please <a href="%s" target="_blank">contact us</a>.';
 $_['error_capture_declined']				= 'We could not process the transaction with this card. The funds could not be captured. Please try a different funding source.';
+$_['error_instrument_declined']				= 'We could not complete the payment: the card was declined or does not have enough balance. Your items are still in your cart, so you can try another card or payment method.';
 $_['error_capture_failed']					= 'We could not process your payment. There was an error while capturing payment. Please <a href="%s" target="_blank">contact us</a>.';
 $_['error_3ds_failed_authentication']		= 'We could not process the transaction with this card. You may have failed the challenge or the device was not verified.';
 $_['error_3ds_rejected_authentication']		= 'We could not process the transaction with this card. 3D Secure authentication was skipped by you.';

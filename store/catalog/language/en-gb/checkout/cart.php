@@ -21,6 +21,8 @@ $_['text_year']                  = 'year';
 $_['text_points']                = 'Reward Points';
 $_['text_next']                  = 'What would you like to do next?';
 $_['text_next_choice']           = 'Choose if you have a discount code or reward points you want to use or would like to estimate your delivery cost.';
+$_['text_downloads']             = 'Your purchased downloads';
+$_['text_order_number']          = 'Order';
 
 // Column
 $_['column_image']               = 'Image';
@@ -28,6 +30,7 @@ $_['column_name']                = 'Product';
 $_['column_quantity']            = 'Quantity';
 $_['column_price']               = 'Unit Price';
 $_['column_total']               = 'Total';
+$_['column_download']            = 'File';
 
 // Error
 $_['error_stock']                = 'Products marked with *** are not available in the desired quantity or not in stock!';

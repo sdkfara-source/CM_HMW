@@ -1095,4 +1095,36 @@ class Order extends \Opencart\System\Engine\Model {
 
 		return (int)$query->row['total'];
 	}
+
+	/**
+	 * Get Downloads
+	 *
+	 * Returns every downloadable file attached to an order, regardless of the
+	 * order status, so the store owner can audit what was sold.
+	 *
+	 * @param int $order_id primary key of the order
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function getDownloads(int $order_id): array {
+		$query = $this->db->query("SELECT DISTINCT `d`.`download_id`, `d`.`filename`, `d`.`mask`, `dd`.`name` FROM `" . DB_PREFIX . "order_product` `op` LEFT JOIN `" . DB_PREFIX . "product_to_download` `p2d` ON (`op`.`product_id` = `p2d`.`product_id`) LEFT JOIN `" . DB_PREFIX . "download` `d` ON (`p2d`.`download_id` = `d`.`download_id`) LEFT JOIN `" . DB_PREFIX . "download_description` `dd` ON (`d`.`download_id` = `dd`.`download_id`) WHERE `op`.`order_id` = '" . (int)$order_id . "' AND `d`.`download_id` > '0' AND `dd`.`language_id` = '" . (int)$this->config->get('config_language_id') . "' ORDER BY `d`.`download_id` ASC");
+
+		return $query->rows;
+	}
+
+	/**
+	 * Get Download
+	 *
+	 * Returns one downloadable file attached to an order.
+	 *
+	 * @param int $order_id    primary key of the order
+	 * @param int $download_id primary key of the download
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function getDownload(int $order_id, int $download_id): array {
+		$query = $this->db->query("SELECT DISTINCT `d`.`download_id`, `d`.`filename`, `d`.`mask`, `dd`.`name` FROM `" . DB_PREFIX . "order_product` `op` LEFT JOIN `" . DB_PREFIX . "product_to_download` `p2d` ON (`op`.`product_id` = `p2d`.`product_id`) LEFT JOIN `" . DB_PREFIX . "download` `d` ON (`p2d`.`download_id` = `d`.`download_id`) LEFT JOIN `" . DB_PREFIX . "download_description` `dd` ON (`d`.`download_id` = `dd`.`download_id`) WHERE `op`.`order_id` = '" . (int)$order_id . "' AND `d`.`download_id` = '" . (int)$download_id . "' AND `dd`.`language_id` = '" . (int)$this->config->get('config_language_id') . "'");
+
+		return $query->row;
+	}
 }

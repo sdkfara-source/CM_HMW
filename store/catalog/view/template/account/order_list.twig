@@ -25,7 +25,11 @@
             <tbody>
               {% for order in orders %}
                 <tr>
-                  <td class="text-end">#{{ order.order_id }}</td>
+                  <td class="text-end">#{{ order.order_id }}
+                    {% for download in order.downloads %}
+                      <br/><a href="{{ download.href }}" class="small"><i class="fa-solid fa-cloud-arrow-down"></i> {{ download.name }}</a>
+                    {% endfor %}
+                  </td>
                   <td class="text-end">{{ order.product_total }}</td>
                   <td>{{ order.status }}</td>
                   <td class="text-end">{{ order.total }}</td>

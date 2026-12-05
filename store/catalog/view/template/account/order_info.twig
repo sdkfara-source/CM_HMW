@@ -150,6 +150,27 @@
           {{ comment }}
         </div>
       {% endif %}
+      {% if downloads %}
+        <h2>{{ text_downloads }}</h2>
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover">
+            <thead>
+              <tr>
+                <th>{{ column_product }}</th>
+                <th class="text-end"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for download in downloads %}
+                <tr>
+                  <td>{{ download.name }}</td>
+                  <td class="text-end"><a href="{{ download.href }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-cloud-arrow-down"></i> {{ button_download }}</a></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
       <h2>{{ text_history }}</h2>
       <div id="history">{{ history }}</div>
       <div class="text-end mt-3"><a href="{{ continue }}" class="btn btn-primary">{{ button_continue }}</a></div>

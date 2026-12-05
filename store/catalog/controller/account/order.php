@@ -63,6 +63,9 @@ class Order extends \Opencart\System\Engine\Controller {
 
 		$results = $this->model_account_order->getOrders(($page - 1) * $limit, $limit);
 
+		// Download
+		$this->load->model('account/download');
+
 		foreach ($results as $result) {
 			$order_status_info = $this->model_localisation_order_status->getOrderStatus($result['order_status_id']);
 
@@ -72,11 +75,23 @@ class Order extends \Opencart\System\Engine\Controller {
 				$order_status = '';
 			}
 
+			$downloads = [];
+
+			if (in_array($result['order_status_id'], (array)$this->config->get('config_complete_status'))) {
+				foreach ($this->model_account_download->getOrderDownloads((int)$result['order_id']) as $download) {
+					$downloads[] = [
+						'name' => $download['name'] ?: basename($download['filename']),
+						'href' => $this->url->link('checkout/download.file', 'language=' . $this->config->get('config_language') . '&order_id=' . $result['order_id'] . '&download_id=' . $download['download_id'] . '&token=' . $this->model_account_download->getGuestToken((int)$result['order_id'], (int)$download['download_id']))
+					];
+				}
+			}
+
 			$data['orders'][] = [
 				'status'        => $order_status,
 				'date_added'    => date($this->language->get('date_format_short'), strtotime($result['date_added'])),
 				'product_total' => $this->model_account_order->getTotalProductsByOrderId($result['order_id']),
 				'total'         => $this->currency->format($result['total'], $result['currency_code'], $result['currency_value']),
+				'downloads'     => $downloads,
 				'view'          => $this->url->link('account/order.info', 'language=' . $this->config->get('config_language') . '&customer_token=' . $this->session->data['customer_token'] . '&order_id=' . $result['order_id']),
 			] + $result;
 		}
@@ -373,6 +388,20 @@ class Order extends \Opencart\System\Engine\Controller {
 			}
 
 			$data['comment'] = nl2br($order_info['comment']);
+
+			// Downloads
+			$data['downloads'] = [];
+
+			if (in_array($order_info['order_status_id'], (array)$this->config->get('config_complete_status'))) {
+				$this->load->model('account/download');
+
+				foreach ($this->model_account_download->getOrderDownloads($order_id) as $download) {
+					$data['downloads'][] = [
+						'name' => $download['name'] ?: basename($download['filename']),
+						'href' => $this->url->link('checkout/download.file', 'language=' . $this->config->get('config_language') . '&order_id=' . $order_id . '&download_id=' . $download['download_id'] . '&token=' . $this->model_account_download->getGuestToken((int)$order_id, (int)$download['download_id']))
+					];
+				}
+			}
 
 			// History
 			$data['history'] = $this->getHistory();

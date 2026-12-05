@@ -1567,7 +1567,7 @@ class PayPal extends \Opencart\System\Engine\Controller {
 				$this->error['warning'] = implode(' ', $errors);
 			}
 		}
-				
+		
 		$data['language'] = $this->config->get('config_language');
 							
 		$data['error'] = $this->error;
@@ -2023,6 +2023,8 @@ class PayPal extends \Opencart\System\Engine\Controller {
 						foreach ($errors as $error) {
 							if (isset($error['details'][0]['issue']) && ($error['details'][0]['issue'] == 'INSTRUMENT_DECLINED')) {
 								$data['restart'] = true;
+
+								$error['details'][0]['description'] = $this->language->get('error_instrument_declined');
 							}
 					
 							if (isset($error['name']) && ($error['name'] == 'CURLE_OPERATION_TIMEOUTED')) {
@@ -2763,7 +2765,38 @@ class PayPal extends \Opencart\System\Engine\Controller {
 		
 		$this->response->setOutput($this->load->view('extension/paypal/payment/confirm', $data));
 	}
-	
+
+	/**
+	 * Cancel Failed Order
+	 *
+	 * A payment that was not captured must never be recorded as a sale. The order
+	 * is moved to the failed status and detached from the session, while the
+	 * shopping cart is deliberately left untouched so the buyer can try again.
+	 *
+	 * @param string $message reason shown to the buyer and stored in the order history
+	 *
+	 * @return void
+	 */
+	private function cancelFailedOrder(string $message = ''): void {
+		if (empty($this->session->data['order_id'])) {
+			return;
+		}
+
+		$_config = new \Opencart\System\Engine\Config();
+		$_config->addPath(DIR_EXTENSION . 'paypal/system/config/');
+		$_config->load('paypal');
+
+		$config_setting = $_config->get('paypal_setting');
+
+		$setting = array_replace_recursive((array)$config_setting, (array)$this->config->get('payment_paypal_setting'));
+
+		$this->load->model('checkout/order');
+
+		$this->model_checkout_order->addHistory((int)$this->session->data['order_id'], (int)$setting['order_status']['failed']['id'], $message);
+
+		unset($this->session->data['order_id']);
+	}
+
 	public function completeOrder(): void {		
 		$this->load->language('extension/paypal/payment/paypal');
 						
@@ -3386,6 +3419,8 @@ class PayPal extends \Opencart\System\Engine\Controller {
 						foreach ($errors as $error) {
 							if (isset($error['details'][0]['issue']) && ($error['details'][0]['issue'] == 'INSTRUMENT_DECLINED')) {
 								$data['restart'] = true;
+
+								$error['details'][0]['description'] = $this->language->get('error_instrument_declined');
 							}
 						
 							if (isset($error['name']) && ($error['name'] == 'CURLE_OPERATION_TIMEOUTED')) {
@@ -4196,11 +4231,15 @@ class PayPal extends \Opencart\System\Engine\Controller {
 		
 			unset($this->session->data['paypal_order_id']);
 			unset($this->session->data['paypal_payment_token']);
-			
-			if ($this->error) {								
+
+			if ($this->error) {
+				// The payment was not captured (for example the card has insufficient funds).
+				// Cancel the sale, keep the cart and show the reason on the cart page.
+				$this->cancelFailedOrder($this->error['warning']);
+
 				$this->session->data['error'] = $this->error['warning'];
-				
-				$this->response->redirect($this->url->link('checkout/checkout', 'language=' . $this->config->get('config_language')));
+
+				$this->response->redirect($this->url->link('checkout/cart', 'language=' . $this->config->get('config_language')));
 			}
 		}
 		
@@ -5079,6 +5118,8 @@ class PayPal extends \Opencart\System\Engine\Controller {
 							foreach ($errors as $error) {
 								if (isset($error['details'][0]['issue']) && ($error['details'][0]['issue'] == 'INSTRUMENT_DECLINED')) {
 									$data['restart'] = true;
+
+									$error['details'][0]['description'] = $this->language->get('error_instrument_declined');
 								}
 					
 								if (isset($error['name']) && ($error['name'] == 'CURLE_OPERATION_TIMEOUTED')) {

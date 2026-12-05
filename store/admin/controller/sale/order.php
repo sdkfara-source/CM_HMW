@@ -539,6 +539,66 @@ class Order extends \Opencart\System\Engine\Controller {
 	}
 
 	/**
+	 * Download
+	 *
+	 * Streams a digital product file that belongs to an order. Store owners use
+	 * this to inspect what the buyer received.
+	 *
+	 * @return void
+	 */
+	public function download(): void {
+		$this->load->language('sale/order');
+
+		if (!$this->user->hasPermission('access', 'sale/order')) {
+			$this->response->addHeader($this->request->server['SERVER_PROTOCOL'] . ' 403 Forbidden');
+			$this->response->setOutput($this->language->get('error_permission'));
+			return;
+		}
+
+		$order_id = isset($this->request->get['order_id']) ? (int)$this->request->get['order_id'] : 0;
+		$download_id = isset($this->request->get['download_id']) ? (int)$this->request->get['download_id'] : 0;
+
+		$this->load->model('sale/order');
+
+		$order_info = $this->model_sale_order->getOrder($order_id);
+		$download_info = $this->model_sale_order->getDownload($order_id, $download_id);
+
+		if (!$order_info || !$download_info) {
+			$this->response->addHeader($this->request->server['SERVER_PROTOCOL'] . ' 404 Not Found');
+			$this->response->setOutput($this->language->get('text_no_results'));
+			return;
+		}
+
+		$file = DIR_DOWNLOAD . $download_info['filename'];
+
+		if (!is_file($file)) {
+			$this->response->addHeader($this->request->server['SERVER_PROTOCOL'] . ' 404 Not Found');
+			$this->response->setOutput($this->language->get('text_no_results'));
+			return;
+		}
+
+		if (!headers_sent()) {
+			$name = $download_info['mask'] ? basename($download_info['mask']) : basename($download_info['filename']);
+
+			header('Content-Type: application/octet-stream');
+			header('Content-Description: File Transfer');
+			header('Content-Disposition: attachment; filename="' . basename($download_info['filename']) . '"; filename*=UTF-8\'\'' . rawurlencode($name));
+			header('Content-Transfer-Encoding: binary');
+			header('Expires: 0');
+			header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
+			header('Pragma: public');
+			header('Content-Length: ' . filesize($file));
+
+			if (ob_get_level()) {
+				ob_end_clean();
+			}
+
+			readfile($file);
+			exit();
+		}
+	}
+
+	/**
 	 * Info
 	 *
 	 * @throws \Exception
@@ -1035,6 +1095,19 @@ class Order extends \Opencart\System\Engine\Controller {
 			$data['comment'] = nl2br($order_info['comment']);
 		} else {
 			$data['comment'] = '';
+		}
+
+		// Downloads
+		$data['downloads'] = [];
+
+		if (!empty($order_info)) {
+			foreach ($this->model_sale_order->getDownloads($order_id) as $download) {
+				$data['downloads'][] = [
+					'name'     => $download['name'] ?: basename($download['filename']),
+					'filename' => basename($download['filename']),
+					'href'     => $this->url->link('sale/order.download', 'user_token=' . $this->session->data['user_token'] . '&order_id=' . $order_id . '&download_id=' . $download['download_id'])
+				];
+			}
 		}
 
 		// Totals

@@ -23,7 +23,8 @@ class Register extends \Opencart\System\Engine\Controller {
 		$data['error_upload_size'] = sprintf($this->language->get('error_upload_size'), $this->config->get('config_file_max_size'));
 
 		$data['config_checkout_payment_address'] = $this->config->get('config_checkout_payment_address');
-		$data['config_checkout_guest'] = ($this->config->get('config_checkout_guest') && !$this->config->get('config_customer_price') && !$this->cart->hasDownload() && !$this->cart->hasSubscription());
+		// Downloads are served after payment through checkout/download, so guest checkout is allowed for them.
+		$data['config_checkout_guest'] = ($this->config->get('config_checkout_guest') && !$this->config->get('config_customer_price') && !$this->cart->hasSubscription());
 		$data['config_file_max_size'] = ((int)$this->config->get('config_file_max_size') * 1024 * 1024);
 		$data['config_telephone_display'] = $this->config->get('config_telephone_display');
 		$data['config_telephone_required'] = $this->config->get('config_telephone_required');
@@ -240,8 +241,8 @@ class Register extends \Opencart\System\Engine\Controller {
 
 		$post_info = $this->request->post + $required;
 
-		// Force account requires subscript or is a downloadable product.
-		if ($this->cart->hasDownload() || $this->cart->hasSubscription() || !$this->config->get('config_checkout_guest')) {
+		// Force account for subscriptions or when guest checkout is disabled. Downloads no longer require an account.
+		if ($this->cart->hasSubscription() || !$this->config->get('config_checkout_guest')) {
 			$post_info['account'] = 1;
 		}
 

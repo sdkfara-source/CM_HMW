@@ -14,7 +14,11 @@ class Success extends \Opencart\System\Engine\Controller {
 	public function index(): void {
 		$this->load->language('checkout/success');
 
+		$order_id = 0;
+
 		if (isset($this->session->data['order_id'])) {
+			$order_id = (int)$this->session->data['order_id'];
+
 			$this->cart->clear();
 
 			unset($this->session->data['order_id']);
@@ -59,6 +63,36 @@ class Success extends \Opencart\System\Engine\Controller {
 		}
 
 		$data['continue'] = $this->url->link('common/home', 'language=' . $this->config->get('config_language'));
+
+		// Downloads for paid orders, including guest and PayPal Express orders with no account.
+		$data['order_id'] = $order_id;
+		$data['downloads'] = [];
+		$data['retrieve'] = $this->url->link('checkout/download', 'language=' . $this->config->get('config_language'));
+
+		if ($order_id) {
+			$this->load->model('checkout/order');
+
+			$order_info = $this->model_checkout_order->getOrder($order_id);
+
+			if ($order_info) {
+				$this->load->model('account/download');
+
+				$results = $this->model_account_download->getOrderDownloads($order_id);
+
+				foreach ($results as $result) {
+					$data['downloads'][] = [
+						'name' => $result['name'] ?: basename($result['filename']),
+						'href' => $this->url->link('checkout/download.file', 'language=' . $this->config->get('config_language') . '&order_id=' . $order_id . '&download_id=' . $result['download_id'] . '&token=' . $this->model_account_download->getGuestToken($order_id, (int)$result['download_id']))
+					];
+				}
+
+				// Remember the paid order so the buyer can download again later,
+				// even without an account (signed cookie).
+				if ($data['downloads']) {
+					$this->model_account_download->setOrderCookie($order_id);
+				}
+			}
+		}
 
 		$data['column_left'] = $this->load->controller('common/column_left');
 		$data['column_right'] = $this->load->controller('common/column_right');

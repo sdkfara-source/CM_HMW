@@ -49,6 +49,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run-local.ps1 start
 4. اختر البيئة **Sandbox**، وأدخل **Merchant ID** و**Client ID** و**Client Secret** في الحقول اليدوية، ثم حفظ.
 5. بعد الحفظ تُفعّل الإضافة تلقائياً (`payment_paypal_status = 1`) وتظهر أزرار PayPal في صفحة إتمام الطلب.
 6. للاختبار: أضف منتجاً رقمياً إلى السلة ← إتمام الطلب ← الدفع بحساب المشتري Sandbox ← تعود إلى صفحة النجاح وتظهر روابط التنزيل. راجع الطلب في لوحة الإدارة للتأكد من الحالة والتنزيلات.
+7. **الوضع الحالي على النسخة الحية**: الإضافة مهيّأة على **Sandbox**، وأُوقف gateway التجريبي `bank_transfer`، وأُخفي زر PayPal وFastlane من صفحة إتمام الطلب، بحيث يظهر نموذج بطاقة PayPal (`card-fields`) فقط ويكون رقم البطاقة إلزامياً.
+8. **نقل الأموال الحقيقي**: أموال Sandbox وهمية. لاستلام أموال حقيقية يجب تفعيل **Advanced Credit and Debit Card Payments** على حساب PayPal Business الخاص بالمتجر، ثم تبديل البيئة إلى **Production** وإدخال `Merchant ID` و`Client ID` و`Client Secret` الخاصة بالحساب الحقيقي. تُسجَّل الأموال في رصيد حساب PayPal صاحب هذه المفاتيح (ثم تُسحب إلى البنك/البطاقة)، وليست تحويلاً مباشراً إلى رقم بطاقة.
 
 لإعادة توليد ملفَي الإعداد على أي خادم دون وضع الأسرار في Git:
 
@@ -63,6 +65,6 @@ DB_USERNAME=user DB_PASSWORD=secret php deploy/gen_config_portable.php
 
 ## ملاحظات
 - ملفا `store/config.php` و`store/admin/config.php` غير متضمنين في المستودع لأنهما يحويان بيانات اتصال قاعدة البيانات؛ يجب إنشاؤهما على بيئة التشغيل.
-- بوابة الدفع المعروضة تجريبية محلية (Sandbox Simulation) وليست تكاملاً حقيقياً مع Stripe/PayPal. إضافة PayPal الرسمية (`paypal.ocmod.zip` 3.2.9) مثبّتة على النسخة الحية لكنها غير مُهيّأة بمفاتيح ولم تُفعّل؛ عند إدخال مفاتيح PayPal من لوحة الإدارة يمكن تفعيلها.
+- بوابة الدفع التجريبية `bank_transfer` **أُوقفت** على النسخة الحية، وبقي PayPal فقط. إضافة PayPal الرسمية (`paypal.ocmod.zip` 3.2.9) مثبّتة ومهيّأة على **Sandbox**، ونموذج البطاقة يظهر على صفحة إتمام الطلب. لم يُجرَّب دفع كامل حتى الآن؛ وللأموال الحقيقية يجب الانتقال إلى **Production** بمفاتيح حساب المتجر وتفعيل **Advanced Credit and Debit Card Payments** من PayPal.
 - اسم الإضافة في «Extensions → Installer» هو **PayPal Checkout Integration** بلا رابط خارجي؛ كان `install.json` يعرض «PayPal» ويربط بـ `https://dreamvention.com/`، فكان الضغط على الاسم يخرج من المتجر. صفحة الإعدادات تُفتح من زر التعديل في «Extensions → Payments».
 - التنزيل متاح فقط بعد تأكيد الدفع (حالتا الطلب `Paid - Download Ready` و`Complete`).

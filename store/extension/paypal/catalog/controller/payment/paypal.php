@@ -1604,7 +1604,7 @@ class PayPal extends \Opencart\System\Engine\Controller {
 				}
 
 				// if user not logged in check that the guest checkout is allowed
-				if (!$this->customer->isLogged() && (!$this->config->get('config_checkout_guest') || $this->config->get('config_customer_price') || $this->cart->hasDownload() || $this->cart->hasSubscription())) {
+				if (!$this->customer->isLogged() && (!$this->config->get('config_checkout_guest') || $this->config->get('config_customer_price') || $this->cart->hasSubscription())) {
 					$data['url'] = $this->url->link('checkout/cart', 'language=' . $this->config->get('config_language'));
 			
 					$this->response->addHeader('Content-Type: application/json');
@@ -4587,7 +4587,7 @@ class PayPal extends \Opencart\System\Engine\Controller {
 		}
 
 		// if user not logged in check that the guest checkout is allowed
-		if (!$this->customer->isLogged() && (!$this->config->get('config_checkout_guest') || $this->config->get('config_customer_price') || $this->cart->hasDownload() || $this->cart->hasSubscription())) {
+		if (!$this->customer->isLogged() && (!$this->config->get('config_checkout_guest') || $this->config->get('config_customer_price') || $this->cart->hasSubscription())) {
 			$data['url'] = $this->url->link('checkout/cart', 'language=' . $this->config->get('config_language'));
 			
 			$this->response->addHeader('Content-Type: application/json');

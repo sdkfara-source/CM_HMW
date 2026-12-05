@@ -1,8 +1,8 @@
 {
-    "name": "PayPal",
+    "name": "PayPal Checkout Integration",
     "code": "paypal",
     "license": "GPL",
     "version": "3.2.9",
     "author": "Dreamvention",
-    "link": "https://dreamvention.com/"
+    "link": ""
 }

@@ -44,4 +44,5 @@ DB_USERNAME=user DB_PASSWORD=secret php deploy/gen_config_portable.php
 ## ملاحظات
 - ملفا `store/config.php` و`store/admin/config.php` غير متضمنين في المستودع لأنهما يحويان بيانات اتصال قاعدة البيانات؛ يجب إنشاؤهما على بيئة التشغيل.
 - بوابة الدفع المعروضة تجريبية محلية (Sandbox Simulation) وليست تكاملاً حقيقياً مع Stripe/PayPal. إضافة PayPal الرسمية (`paypal.ocmod.zip` 3.2.9) مثبّتة على النسخة الحية لكنها غير مُهيّأة بمفاتيح ولم تُفعّل؛ عند إدخال مفاتيح PayPal من لوحة الإدارة يمكن تفعيلها.
+- اسم الإضافة في «Extensions → Installer» هو **PayPal Checkout Integration** بلا رابط خارجي؛ كان `install.json` يعرض «PayPal» ويربط بـ `https://dreamvention.com/`، فكان الضغط على الاسم يخرج من المتجر. صفحة الإعدادات تُفتح من زر التعديل في «Extensions → Payments».
 - التنزيل متاح فقط بعد تأكيد الدفع (حالة الطلب `Paid - Download Ready`).
